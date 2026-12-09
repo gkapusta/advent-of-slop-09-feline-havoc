@@ -1,32 +1,52 @@
-# My Advent of AI Slop entry
+# O Tannenbonk
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Day 9 of [Advent of AI Slop](https://advent-of-slop.quesma.com): "Feline havoc".
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+Live: https://gkapusta.github.io/advent-of-slop-09-feline-havoc/
 
-## Publishing
+![A cat made of text stretches up a Christmas tree made of text while headlights sweep the wall](public/preview.png)
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+You are the cat. The humans are out until 18:00. The room, the tree and you are all made of monospace characters,
+and the characters obey physics.
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+- The cat's face follows the pointer (or your finger). Its body stretches as far as it has to. The longer the cat,
+  the slower and wobblier it gets.
+- Ornaments are glyphs on strings: `o`, `O`, `@`, bells `&`, candy canes `J`, snowmen `8`, and the star `*`. A
+  slow touch makes them swing. A fast sideways swat knocks them loose. Big ones need more than one.
+- What falls knocks what it passes. Glass breaks into punctuation and stays on the floor.
+- The tree sways when the cat moves through it. Push it in time with its own swing and it goes over.
+- Headlights on the wall mean the car is back. Then keys, then the light switch.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+A round is 60 seconds. If nothing is left on the tree, the humans turn up early.
 
-## More
+## Sources
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+No external data, pictures, sounds or fonts. Everything on screen is text drawn on a canvas in the monospace font
+of the device. The sounds are synthesised in the browser.
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+## How it was made
+
+- Model: Claude Fable 5.2.
+- Agent: Claude Code.
+- Tokens used: not recorded.
+
+The task of the day: you are the cat, knock off as many ornaments as you can before the humans come home. The
+agent proposed the text room with real physics and the stretching cat, wrote the simulation, the drawing and the
+sounds in one session, and tuned the difficulty with scripted pointer paths in headless Chrome at desktop and
+phone sizes. No person played it before it was published.
+
+## Development
+
+Vite and TypeScript, no runtime dependencies.
 
 ```sh
 pnpm install
 pnpm dev      # http://localhost:5173/
 pnpm build
 ```
+
+For testing: `?secs=20` sets the length of a round.
+
+The physics is in `src/sim.ts`, the drawing in `src/render.ts`, the sounds in `src/sound.ts`, the round in
+`src/main.ts`. Every push to `main` publishes the page on GitHub Pages. Details for agents:
+[AGENTS.md](AGENTS.md).

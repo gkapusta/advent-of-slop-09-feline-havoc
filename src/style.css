@@ -1,0 +1,146 @@
+:root {
+  color-scheme: dark;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0c1022;
+  color: #dfe6ff;
+  font-family: var(--mono);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#room {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  transition: filter 0.12s;
+}
+
+/* The humans switch the light on. */
+.lit #room {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+#bar {
+  position: fixed;
+  left: 12px;
+  top: 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+h1 {
+  margin: 0;
+  font: 700 15px/1.2 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffd23f;
+}
+
+.lit h1 {
+  color: #8a6400;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+#sound {
+  font-size: 12.5px;
+  color: #9fb0e8;
+}
+
+.lit #sound {
+  color: #4a5687;
+}
+
+button:focus-visible {
+  outline: 2px solid #ffd23f;
+  outline-offset: 3px;
+}
+
+#card {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 36%;
+  transform: translateY(-50%);
+  width: fit-content;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 16px 22px 18px;
+  text-align: center;
+  background: #0c1022;
+  border: 1px dashed #9fb0e8;
+  box-shadow: 0 0 0 6px #0c1022;
+}
+
+.lit #card {
+  background: #f3efe1;
+  color: #1c2033;
+  border-color: #1c2033;
+  box-shadow: 0 0 0 6px #f3efe1;
+}
+
+#note {
+  margin: 0 0 14px;
+  font: 15px/1.5 var(--mono);
+  text-align: left;
+  white-space: pre-wrap;
+}
+
+#go {
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffd23f;
+  animation: blink 1.1s steps(2, jump-none) infinite;
+}
+
+.lit #go {
+  color: #b3261e;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 719px) {
+  /* The badge spans the top of a narrow screen. */
+  #bar {
+    top: 36px;
+    left: 10px;
+  }
+  h1 {
+    font-size: 13px;
+  }
+  #note {
+    font-size: 13.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #go {
+    animation: none;
+  }
+}
